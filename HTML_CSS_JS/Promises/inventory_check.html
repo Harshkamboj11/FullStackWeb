@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Inventory Check</title>
+  <style>
+    body {
+      text-align: center;
+      margin: 100px;
+    }
+    input {
+      border: 2px solid black;
+      border-radius: 10px;
+      padding: 5px;
+    }
+    button {
+      cursor: pointer;
+      border: 2px solid black;
+      border-radius: 10px;
+      padding: 5px;
+    }
+  </style>
+</head>
+<body>
+  <input type="text" id="itemInput" placeholder="Enter Item Name">
+  <button id="checkBtn">Check Stock</button>
+  <p id="result"></p>
+
+  <script>
+    let output = document.getElementById("result");
+    let item = document.getElementById("itemInput");
+    let btn = document.getElementById("checkBtn");
+
+    function checkStock() {
+      return new Promise((resolve, reject) => {
+        setTimeout(() => {
+          if (item.value.toLowerCase() === "garlic chopper") {
+            output.textContent = "✅ Available";
+            resolve("Item in Stock");
+          } else {
+            output.textContent = "❌ Not Available";
+            reject("Out of Stock");
+          }
+        }, 3000);
+      });
+    }
+
+    btn.addEventListener("click", () => {
+      output.textContent = "Checking stock...⏳";
+      checkStock()
+        .then((msg) => console.log("Resolved:", msg))
+        .catch((err) => console.log("Rejected:", err));
+    });
+  </script>
+</body>
+</html>

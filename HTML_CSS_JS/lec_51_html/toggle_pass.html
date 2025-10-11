@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password togler</title>
+
+    <style>
+        div{
+            text-align: center;
+        }
+
+        #password{
+            border: 2px solid black;
+            border-radius: 10px;
+            height: 30px;
+            width: 250px;
+        }
+
+        #btn{
+            border: none;
+            background-color: white;
+            width:30px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <h1>Password Toggler</h1>
+        <input type="password" id="password">
+        <button id="btn">👁️</button>
+    </div>
+
+
+    <script>
+        let btn = document.getElementById("btn")
+        let input = document.getElementById("password")
+
+        btn.addEventListener("click", () => {
+            if(input.type === "text"){
+                input.type = "password"
+                btn.textContent = "👁️"
+            }
+
+            else{
+                input.type = "text"
+                btn.textContent = "🙈"
+            }
+        })
+    </script>
+</body>
+</html>

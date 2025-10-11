@@ -1,0 +1,1 @@
+Here i am practising array,array methods,Functions based on the video lectures i have seen.

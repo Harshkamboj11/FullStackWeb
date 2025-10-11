@@ -1,0 +1,2 @@
+In the day 3 i'll be learning about advance routing, error handling and middlewares
+and also making some small projects for the practice.

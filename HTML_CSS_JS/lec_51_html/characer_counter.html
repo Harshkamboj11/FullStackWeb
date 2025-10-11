@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Live Character Counter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 50px;
+      background: #f0f0f0;
+    }
+    textarea {
+      width: 100%;
+      height: 120px;
+      font-size: 16px;
+      padding: 10px;
+    }
+    .counter {
+      text-align: right;
+      margin-top: 5px;
+      font-size: 14px;
+    }
+    .limit-reached {
+      color: red;
+    }
+  </style>
+</head>
+<body>
+  <h2>📝 Write your feedback:</h2>
+  <textarea id="feedback" maxlength="150" placeholder="Write something..."></textarea>
+  <div class="counter" id="charCounter">0 / 150</div>
+
+  <script>
+    const text = document.getElementById("feedback")
+    const count = document.getElementById("charCounter")
+    const limit = 150
+
+    text.addEventListener("input", () => {
+        let currenlength = text.value.length;
+        count.innerText = `${currenlength} / ${limit}`
+
+        if(currenlength === limit){
+            count.classList.add("limit-reached")
+
+        }
+        else{
+            count.classList.remove("limit-reached")
+        }
+    })
+
+  </script>
+</body>
+</html>

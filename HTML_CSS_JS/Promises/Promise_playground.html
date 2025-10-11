@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Promise Practice</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding-top: 60px;
+      background-color: #f2f2f2;
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    #output {
+      margin-top: 30px;
+      font-size: 20px;
+      color: #007bff;
+    }
+
+    #loading {
+      font-size: 18px;
+      color: orange;
+      display: none;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin: 10px;
+      cursor: pointer;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 8px;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    select {
+      padding: 8px;
+      font-size: 16px;
+    }
+    #loading{
+        padding: 20px;
+        color: red;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🚀 Promise Playground</h1>
+
+  <!-- Buttons or Inputs for interaction -->
+  <div>
+    <button onclick="startGreeting()">Delayed Greeting</button>
+    <button onclick="startDataFetch()">Fetch with Random Error</button>
+    <button onclick="startSteps()">Step-by-step Onboarding</button>
+    <button onclick="loadAll()">Load All APIs</button>
+    
+    <br/><br/>
+    <select id="dropdown" onchange="fetchDynamicData()">
+      <option value="">Select Data Type</option>
+      <option value="users">Users</option>
+      <option value="products">Products</option>
+      <option value="orders">Orders</option>
+    </select>
+  </div>
+
+  <div id="loading">Loading...</div>
+  <div id="output"></div>
+
+  <script>
+
+    function startGreeting(){
+        const loading = document.getElementById("loading");
+        const output = document.getElementById("output")
+
+        loading.style.display = "block";
+        output.innerText = "";
+        return new Promise((resolve, reject) => {
+            setTimeout(() => {
+                resolve("Hello, Harsh! Welcome back!")
+            },2000);
+        }).then((message) => {
+            loading.style.display = "none"
+            output.innerText = message
+        })
+    }
+  </script>
+
+</body>
+</html>

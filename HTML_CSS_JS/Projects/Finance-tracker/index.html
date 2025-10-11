@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>💸 Finance Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>💸 Personal Finance Tracker</h1>
+
+    <div class="balance-box">
+      <h2>Current Balance: ₹<span id="balance">0</span></h2>
+    </div>
+
+    <form id="transactionForm">
+      <input type="text" id="desc" placeholder="Description" required />
+      <input type="number" id="amount" placeholder="Amount (use - for expense)" required />
+      <button type="submit">Add Transaction</button>
+    </form>
+
+    <div class="history">
+      <h3>Transaction History</h3>
+      <ul id="transactionList"></ul>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

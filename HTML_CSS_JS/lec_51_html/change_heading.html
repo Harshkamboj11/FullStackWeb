@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Change heading</title>
+
+
+    <style>
+        #heading{
+            display: inline;
+        }
+        #btn{
+            border: none;
+            color: aqua;
+            background: black;
+            padding: 10px;
+            border-radius: 15px;
+            margin-left: 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1 id="heading">Welcome</h1>
+    <button id="btn" onclick="changetext()">Click me</button>
+
+
+    <script>
+        let btn = document.getElementById("btn")
+        let head = document.getElementById("heading")
+
+        let changed = false
+        function changetext(){
+            if(changed === true){
+                head.innerText = "Welcome"
+                changed = false
+            }
+            else{
+                head.innerText = "Thanks for visiting!!"
+                changed = true
+            }
+        }
+
+
+    </script>
+</body>
+</html>

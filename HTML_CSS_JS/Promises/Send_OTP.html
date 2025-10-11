@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>OTP Sender</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 100px;
+      background-color: #f8f9fa;
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    #otpBtn {
+      background-color: #007bff;
+      color: white;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 8px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    #otpBtn:hover {
+      background-color: #0056b3;
+    }
+
+    #otpStatus {
+      margin-top: 30px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <h1>📲 OTP Sender</h1>
+  <button id="otpBtn">Send OTP</button>
+  <p id="otpStatus">Waiting...</p>
+
+  <script>
+    let button = document.getElementById("otpBtn")
+    let output = document.getElementById("otpStatus")
+
+    
+
+    function sendOTP(){
+        output.textContent = "Sending OTP...."
+        output.style.color = "black"
+
+        return new Promise((resolve, reject) => {
+            setTimeout(() => {
+                const success = Math.random() > 0.2;
+
+                if(success){
+                    resolve("OTP Sent Successfully")
+                }
+                else{
+                    reject("Failed to Send OTP")
+                }
+            },2000)
+        })
+    }
+
+    button.addEventListener("click", () => {
+        sendOTP().then((message) => {
+            output.textContent = message
+            output.style.color = "green";
+        })
+        .catch((error) => {
+            output.textContent = error
+            output.style.color = "red"
+        })
+
+    })
+  </script>
+</body>
+</html>

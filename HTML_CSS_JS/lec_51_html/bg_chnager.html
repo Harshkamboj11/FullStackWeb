@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Background changer</title>
+
+    <style>
+        div{
+            text-align: center;
+            margin-top: 25%;
+        }
+        button{
+            margin-left: 47%;
+            margin-top: 10px;
+            transition: linear;
+        }
+        body{
+            transition: background-color  0.5s ease;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <div id="color">
+        <input type="color" id="color_change" style="display: inline-block;">
+        <button id="btn" style="display: block;" onclick="changecolor()">Change color</button>
+    </div>
+
+
+    <script>
+        let color = document.getElementById("color_change")
+        let body = document.body
+
+       function changecolor(){
+            body.style.backgroundColor = color.value
+        }
+    </script>
+</body>
+</html>

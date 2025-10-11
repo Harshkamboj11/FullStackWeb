@@ -1,0 +1,39 @@
+p{
+    /* font-style: italic; */
+    font-size: 20px;
+    /* font-family: cursive; */
+    /* font-weight: 500; */
+    line-height: 20px;
+    
+}
+
+/* This is imported fromt the external web */
+p{
+  font-family: "Playfair Display", serif;
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-style: normal;
+
+}
+
+/* using direct color name */
+#heading1{
+    background-color: aqua;
+    color: brown;
+}
+
+/* using rgb values */
+#firstpara{
+    /* using alpha channel at the last */
+    background-color: rgba(60, 133, 137, 1);
+
+    /* using rgb direct */
+    background-color: rgb(162, 65, 65)
+}
+
+/* using hexa decimal code */
+#secondpara{
+    color: #379e53;
+    background-color: #000000dd;
+}
+

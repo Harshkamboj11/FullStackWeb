@@ -1,0 +1,138 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: black;
+  color: white;
+  text-align: center;
+  padding-top: 60px;
+  transition: all 0.4s ease;
+}
+
+.container {
+  max-width: 600px;
+  margin: auto;
+  padding: 10px;
+  /* border: 1px white solid; */
+  border-radius: 10px;
+  background: linear-gradient(90deg,rgba(42, 123, 155, 1) 0%, rgba(87, 199, 133, 1) 36%, rgba(237, 221, 83, 1) 100%);
+}
+
+input {
+  padding: 12px 20px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  width: 60%;
+  font-size: 16px;
+}
+
+button {
+  padding: 12px 20px;
+  background-color: #ff6b6b;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  margin-left: 10px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+button:hover {
+  background-color: #c0392b;
+}
+
+#loader {
+  font-size: 18px;
+  margin-top: 20px;
+}
+
+.hidden {
+  display: none;
+}
+
+#result {
+  margin-top: 30px;
+  background: white;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease;
+}
+
+#result:hover {
+  transform: scale(1.02);
+}
+
+img {
+  height: 300px;
+  border-radius: 12px;
+  margin-top: 15px;
+}
+
+/* From Uiverse.io by Shoh2008 */ 
+.loader {
+  width: 48px;
+  height: 48px;
+  background: #353535;
+  display: block;
+  margin: 20px auto;
+  position: relative;
+  box-sizing: border-box;
+  animation: rotationBack 1s ease-in-out infinite reverse;
+  
+}
+
+.loader::before {
+  content: '';
+  box-sizing: border-box;
+  left: 0;
+  top: 0;
+  transform: rotate(45deg);
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  background: #2e2e2e;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.15);
+}
+
+.loader::after {
+  content: '';
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  background: rgb(0, 0, 0);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.15);
+}
+
+@keyframes rotationBack {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(-360deg);
+  }
+}
+
+#result {
+  margin-top: 30px;
+  background: white;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  transition: all 0.4s ease;
+  opacity: 0;
+  transform: scale(0.95);
+  min-height: 0px;
+  overflow: hidden;
+  color: black;
+}
+
+#result.show {
+  opacity: 1;
+  transform: scale(1);
+  min-height: 200px; /* You can adjust this as needed */
+}

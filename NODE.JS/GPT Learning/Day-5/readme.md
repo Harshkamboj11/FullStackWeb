@@ -1,0 +1,1 @@
+In the day 5 I'll be learning about Error handling in depth

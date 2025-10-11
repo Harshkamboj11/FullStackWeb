@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add list Item</title>
+
+
+  <style>
+    body{
+      text-align: center;
+    }
+    li{
+      padding: 5px;
+      list-style: none;
+    }
+    button{
+      margin: 5px;
+      cursor: pointer;
+      border: 2px solid black;
+      border-radius: 20px;
+      padding: 5px;
+    }
+    .delete-btn{
+      border: 2px solid black;
+      border-radius: 15px;
+      margin-left: 10px;
+      cursor: pointer;
+    }
+    input{
+      border: 2px solid black;
+      border-radius: 20px;
+      padding: 5px;
+      cursor: auto;
+    }
+  </style>
+</head>
+<body>
+    <div>
+      <h2>To-Do list</h2>
+      <input type="text" id="input" placeholder="add item....">
+      <button id="btn">Add</button>
+      <ul id="list"></ul>
+      </div>
+
+      <script>
+        let input = document.getElementById("input")
+        let btn = document.getElementById("btn")
+        let list = document.getElementById("list")
+
+        btn.addEventListener("click", () => {
+          if(input.value != ""){
+            let listcreate = document.createElement("li")
+            listcreate.textContent = input.value
+
+            let dltBtn = document.createElement("button")
+            dltBtn.textContent = "❌"
+            dltBtn.className = "delete-btn"
+
+            list.appendChild(listcreate)
+            listcreate.appendChild(dltBtn)
+            input.value = "";
+
+
+            dltBtn.addEventListener("click", () => {
+              list.removeChild(listcreate)
+            })
+          }
+        })
+      </script>
+</body>
+</html>

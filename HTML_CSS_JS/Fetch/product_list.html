@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Product Viewer</title>
+  <style>
+    body {
+      background: #f3f4f6;
+      font-family: 'Arial';
+      text-align: center;
+      padding-top: 60px;
+      transition: all 0.3s;
+    }
+    button {
+      background-color: #10b981;
+      color: white;
+      padding: 12px 28px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background-color: #047857;
+    }
+    #product {
+      margin-top: 30px;
+      background: white;
+      padding: 20px;
+      display: inline-block;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      display: block;
+    }
+    #product img {
+      width: 200px;
+      height: 200px;
+      object-fit: contain;
+    }
+  </style>
+</head>
+<body>
+  <h2>🛍️ View a Random Product</h2>
+  <button onclick="loadProduct()">Load Product</button>
+  <div id="product">No product yet</div>
+
+
+  <script>
+
+    let text = document.getElementById("product")
+    async function getData(){
+        let url = 'https://fakestoreapi.com/products'
+        let rawData = await fetch(url)
+        let data = await rawData.json()
+
+        const randomIndex = Math.floor(Math.random() * data.length);
+        const product = data[randomIndex];
+
+
+        console.log(data[0])
+        return new Promise((resolve,reject) => {
+            setTimeout(() => {
+                resolve(`
+                    <h3>🆔 ID: ${product.id}</h3>
+                    <p><strong>🛒 ${product.title}</strong></p>
+                    <img src="${product.image}" alt="product image"/>
+                `);
+            },2000)
+        })
+
+        
+    }
+    
+    function loadProduct(){
+        text.textContent = "Loading...."
+        getData()
+        .then((response) => {
+            text.innerHTML = response
+        })
+    }
+  </script>
+</body>
+</html>

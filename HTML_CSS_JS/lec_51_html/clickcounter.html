@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Click Counter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding-top: 100px;
+      background-color: #f5f5f5;
+    }
+
+    h1 {
+      font-size: 3rem;
+    }
+
+    #counter {
+      font-size: 5rem;
+      margin: 20px 0;
+      color: #333;
+    }
+
+    button {
+      font-size: 1.5rem;
+      padding: 10px 20px;
+      margin: 10px;
+      cursor: pointer;
+    }
+
+    #emoji {
+      font-size: 2rem;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>👇Click Counter👇</h1>
+  <div id="counter">0</div>
+
+  <button id="incrementBtn" onclick="increment()">Click Me!</button>
+  <button id="resetBtn" onclick="reset()">Reset</button>
+
+  <div id="emoji"></div>
+
+  <script>
+    const counter = document.getElementById("counter")
+    const emoji = document.getElementById("emoji")
+    let count = 0
+    function increment(){
+        count+=1
+        counter.innerText = count
+
+        if (count === 5){
+            emoji.innerText = "🔥"
+        }
+        else if(count === 10){
+            emoji.innerText = "🛒"
+        }
+        else if(count > 10){
+            emoji.innerText = "🚀"
+        }
+    }
+
+    function reset(){
+        count = 0
+        counter.innerText = count
+        emoji.innerText = ""
+    }
+
+
+  </script>
+</body>
+</html>
